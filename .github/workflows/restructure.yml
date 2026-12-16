@@ -1,0 +1,28 @@
+name: restructure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_restructure.trigger"
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move APEX CIRCUIT into its own folder
+        run: |
+          set -e
+          mkdir -p apex-circuit
+          git mv index.html apex-circuit/index.html
+          git mv docs apex-circuit/docs
+          git mv assets apex-circuit/assets
+          git mv CHANGELOG.md apex-circuit/CHANGELOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "refactor: move APEX CIRCUIT into its own project folder"
+          git push
