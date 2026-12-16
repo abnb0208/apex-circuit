@@ -1,48 +1,48 @@
-# 参与贡献 Contributing
+# 参与贡献
 
-谢谢你愿意一起把 APEX CIRCUIT 做得更快、更好看。🎉
+谢谢你愿意让 HTML LAB 更好玩。这里有两类贡献：**给已有项目提改进**，和**放进一个新项目**。
 
-## 三条底线
+## 仓库原则
 
-1. **单文件** —— 游戏逻辑全部留在 `index.html` 里。不要引入 `package.json`、打包器、`node_modules` 或额外的 JS 文件。
-2. **零素材依赖** —— 贴图用 canvas 程序生成，声音用 WebAudio 合成。不要提交图片 / 音频 / 模型二进制。
-3. **零构建** —— 克隆下来双击 `index.html` 就能玩，这是这个项目存在的意义。
+1. **单文件成品** —— 每个项目的 HTML / CSS / JS 全部在它自己的 `index.html` 里。不要引入 `package.json`、打包器、`node_modules` 或额外 JS 文件。
+2. **零素材依赖** —— 图片用 canvas / SVG 程序生成，声音用 WebAudio 合成。不提交图片 / 音频 / 模型二进制；SVG 封面放项目自己的 `assets/`。
+3. **零构建** —— 克隆下来双击 `index.html` 就能跑，这是这个仓库存在的意义。
+4. **自带说明** —— 每个项目文件夹里必须有 `README.md`：是什么、怎么玩、怎么改。
 
-## 开始之前
+## 放一个新项目
 
 ```bash
-git clone https://github.com/abnb0208/apex-circuit.git
-cd apex-circuit
-git checkout -b feat/your-idea
-python3 -m http.server 8080     # 或 npx serve .
+git checkout -b feat/your-project
+mkdir your-project
+# 放入 your-project/index.html 与 your-project/README.md
 ```
 
-打开 <http://localhost:8080>，在浏览器控制台用 `__game` 调试（见 README）。
+然后在两处登记：
+
+- 根目录 `index.html` 的 `PROJECTS` 数组：`id`（= 文件夹名）、`title`、`tagline`、`tags`、`size`、`year`、`accent`、`status`、`cover`。
+- 根目录 `README.md` 的「项目目录」表格。
+
+文件夹名用小写字母 + 连字符，它同时是线上访问路径：`https://abnb0208.github.io/apex-circuit/<project-id>/`。
+
+需要新封面类型时，在根 `index.html` 的 `coverArt()` 里加一个分支（纯内联 SVG，不引外部图片）；未知类型会回退成强调色渐变。
+
+## 改已有项目
+
+- **APEX CIRCUIT** 请先读 [apex-circuit/CONTRIBUTING.md](apex-circuit/CONTRIBUTING.md)。
+- 其他项目：读它自己的 `README.md`，遵守它自己的约定。
 
 ## 提 PR 前请自查
 
-- [ ] 浏览器控制台**无报错**（Chrome / Edge / Firefox 任一）。
-- [ ] 走通一遍完整流程：菜单 → 倒计时 → 比赛 → 完赛 → 结算 → 再来一局。
-- [ ] 用 `node --check` 或浏览器确认没有语法错误。
-- [ ] 截图或录屏贴在 PR 描述里（如果是视觉改动）。
-- [ ] 改动同步到 `CHANGELOG.md` 的 `Unreleased` 段落。
-- [ ] 新增的调参放进 `CFG` 或对应的常量区，不要散落在逻辑里。
-
-## 代码约定
-
-- 文件按 `/* ==== 模块名 ==== */` 注释块分节，新代码请放在对应模块里。
-- 命名：常量 `UPPER_SNAKE`，函数 `camelCase`，车辆字段与 `cars[]` 现有字段保持同名风格。
-- 不要改 `window.__game` 已有的键名（调试与自动化依赖它），可以新增。
-- 中文注释与英文注释都欢迎，和所在模块保持一致即可。
-- 提交信息建议：`feat: …` / `fix: …` / `docs: …` / `style: …` / `perf: …`。
+- [ ] 浏览器控制台**无报错**（Chrome / Edge / Firefox 任一），手机宽度下无横向滚动。
+- [ ] 走通一遍完整流程：打开 → 开始 → 玩 / 用 → 结束 → 再来一次。
+- [ ] `node --check` 或浏览器确认无语法错误。
+- [ ] 视觉改动请附截图或录屏；改动说明写清「改了什么、为什么」。
+- [ ] 新项目已登记到 `PROJECTS` 与 README 表格，并同步更新根 `README.md` 的徽章数字。
+- [ ] 提交信息建议：`feat: …` / `fix: …` / `docs: …` / `style: …` / `perf: …` / `chore: …`。
 
 ## 报告问题
 
-用仓库的 Issue 模板（Bug report / Feature request）。如果可能，请附上：
-
-- 浏览器与版本、操作系统、是否使用独立显卡
-- 复现步骤
-- 控制台报错截图
+用仓库的 Issue 模板（Bug report / Feature request）。请附上：浏览器与版本、操作系统、复现步骤、控制台报错截图。
 
 ## 行为准则
 
