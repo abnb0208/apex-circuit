@@ -1,0 +1,27 @@
+name: bootstrap-index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_bootstrap.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch single-file build
+        run: |
+          curl -fsSL "https://8080-6e10a4baf9110e2ab151.preview.loomrun.com/index.html" -o index.html
+          sha256sum index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "already up to date"; else git commit -m "feat: add APEX CIRCUIT single-file game (index.html)" && git push; fi
