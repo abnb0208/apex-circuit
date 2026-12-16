@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="APEX CIRCUIT — a single-file Three.js racing game">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a14"/>
+      <stop offset="0.55" stop-color="#1a0f1e"/>
+      <stop offset="0.82" stop-color="#5a1d1a"/>
+      <stop offset="1" stop-color="#ff5a1f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.72" cy="0.78" r="0.35">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ff5a1f" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a3d"/>
+      <stop offset="1" stop-color="#d63a0c"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#18c8ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#18c8ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#18c8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05070d" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 28 L56 0" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#sky)"/>
+  <rect width="1280" height="400" fill="url(#sun)"/>
+
+  <!-- distant mountains -->
+  <path d="M0 300 L110 250 L190 276 L280 220 L360 268 L470 232 L560 280 L640 250 L740 286 L860 236 L960 274 L1080 228 L1180 268 L1280 246 L1280 400 L0 400 Z" fill="#140d18" opacity="0.85"/>
+  <path d="M0 330 L140 296 L260 318 L390 288 L520 322 L660 300 L800 326 L930 294 L1060 320 L1180 300 L1280 316 L1280 400 L0 400 Z" fill="#0b0810"/>
+
+  <!-- perspective grid -->
+  <rect y="300" width="1280" height="100" fill="url(#grid)"/>
+
+  <!-- sun disc -->
+  <circle cx="922" cy="296" r="54" fill="#ff7a2f" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="922" cy="296" r="34" fill="#ffd27a" opacity="0.95"/>
+
+  <!-- speed lines -->
+  <g opacity="0.9">
+    <rect x="30" y="318" width="380" height="3" rx="1.5" fill="url(#fade)"/>
+    <rect x="90" y="334" width="520" height="2" rx="1" fill="url(#fade)"/>
+    <rect x="0" y="350" width="300" height="2" rx="1" fill="url(#fade)"/>
+    <rect x="420" y="308" width="260" height="2" rx="1" fill="url(#fade)"/>
+    <rect x="120" y="372" width="640" height="3" rx="1.5" fill="url(#cyan)" opacity="0.5"/>
+  </g>
+
+  <!-- stylised car silhouette -->
+  <g transform="translate(760 268) rotate(-4)">
+    <ellipse cx="150" cy="92" rx="168" ry="9" fill="#000" opacity="0.55"/>
+    <!-- rear wing -->
+    <path d="M12 20 H78 L74 32 H16 Z" fill="#ffb347"/>
+    <rect x="24" y="32" width="6" height="26" fill="#2a1a14"/>
+    <rect x="58" y="32" width="6" height="26" fill="#2a1a14"/>
+    <!-- body -->
+    <path d="M18 62 C30 42 70 34 104 32 L156 18 C196 14 236 26 262 46 L296 60 C306 64 308 74 304 82 L20 82 C12 78 12 68 18 62 Z" fill="url(#carBody)"/>
+    <!-- cockpit -->
+    <path d="M120 36 L160 24 C190 22 214 30 232 44 L150 46 Z" fill="#101826"/>
+    <!-- stripe -->
+    <path d="M40 56 H292 L296 62 H36 Z" fill="#ffffff" opacity="0.22"/>
+    <!-- wheels -->
+    <circle cx="92" cy="82" r="23" fill="#0a0c12"/><circle cx="92" cy="82" r="10" fill="#c9d2e0"/>
+    <circle cx="244" cy="82" r="23" fill="#0a0c12"/><circle cx="244" cy="82" r="10" fill="#c9d2e0"/>
+    <!-- headlight + tail glow -->
+    <rect x="292" y="64" width="16" height="7" rx="3" fill="#fff3c4" filter="url(#glow)"/>
+    <rect x="14" y="64" width="12" height="6" rx="3" fill="#ff2a2a" filter="url(#glow)"/>
+  </g>
+
+  <!-- title -->
+  <g transform="translate(70 96)">
+    <text x="0" y="0" font-family="'Orbitron','Arial Black',sans-serif" font-weight="900" font-size="22" letter-spacing="9" fill="#18c8ff" opacity="0.9">WALLEYX PRESENTS</text>
+    <text x="-4" y="96" font-family="'Orbitron','Arial Black',sans-serif" font-weight="900" font-size="112" letter-spacing="4" fill="#f4f6fb">APEX</text>
+    <text x="-4" y="188" font-family="'Orbitron','Arial Black',sans-serif" font-weight="900" font-size="112" letter-spacing="4" fill="#ff5a1f" filter="url(#glow)">CIRCUIT</text>
+    <text x="4" y="228" font-family="'Rajdhani','Segoe UI',sans-serif" font-weight="600" font-size="24" letter-spacing="5" fill="#f4f6fb" opacity="0.7">THREE.JS · SINGLE FILE · DUSK GRAND PRIX</text>
+  </g>
+
+  <!-- border -->
+  <rect x="1" y="1" width="1278" height="398" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+</svg>
