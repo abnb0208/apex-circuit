@@ -1,0 +1,14 @@
+# dependencies / build output (this project has none by design)
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local tooling
+.env
+.env.*
+/.cache/

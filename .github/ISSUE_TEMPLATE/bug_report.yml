@@ -1,0 +1,61 @@
+name: 🐞 Bug report
+description: 有东西不工作 / Something is broken
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢反馈！请尽量把复现步骤写清楚。
+        Thanks for reporting! Please fill in as much as you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened?
+      description: 实际看到的现象，以及你期望的结果。
+      placeholder: 例如：过弯时按下 Space 手刹后车辆直接飞出护墙…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 index.html
+        2. 点击 START RACE
+        3. 在第二个弯按下 Shift…
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本 / Browser & version
+      placeholder: Chrome 131 / Safari 18 / Firefox 133
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统与设备 / OS & device
+      placeholder: macOS 15 · Apple M2 / Windows 11 · RTX 3060 / iPhone 15
+    validations:
+      required: true
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: 显卡加速 / GPU acceleration
+      options:
+        - 独立显卡 / 硬件加速开启 (discrete GPU)
+        - 集成显卡 / 硬件加速开启 (integrated GPU)
+        - 软件渲染 / 硬件加速关闭 (software rendering)
+        - 不确定 / Not sure
+  - type: textarea
+    id: console
+    attributes:
+      label: 控制台报错 / Console errors
+      description: F12 → Console 里的红色报错（如有）
+      render: shell
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或补充 / Screenshots or notes
