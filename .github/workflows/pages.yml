@@ -26,6 +26,9 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # First run on a fresh repo: create the Pages site if it does not exist yet.
+          enablement: true
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
